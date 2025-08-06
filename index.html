@@ -1,0 +1,1946 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ARN Tools - Your Ultimate Content Creation Toolkit</title>
+    <!-- Google Fonts: Poppins -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #667eea;
+            --secondary-color: #764ba2;
+            --accent-color: #ff6b6b;
+            --success-color: #48bb78;
+            --text-light: #f0f0f0;
+            --text-dark: #333;
+            --bg-glass: rgba(255, 255, 255, 0.1);
+            --border-glass: rgba(255, 255, 255, 0.2);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            min-height: 100vh;
+            color: var(--text-light);
+            overflow-x: hidden;
+            background-attachment: fixed;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            position: relative;
+            z-index: 2;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .logo {
+            font-size: 3.5rem;
+            font-weight: 700;
+            color: white;
+            text-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            margin-bottom: 10px;
+            letter-spacing: -1px;
+        }
+
+        .tagline {
+            font-size: 1.3rem;
+            color: rgba(255,255,255,0.85);
+            font-weight: 300;
+        }
+
+        .search-container {
+            position: relative;
+            max-width: 600px;
+            margin: 0 auto 50px auto;
+        }
+        
+        #search-bar {
+            width: 100%;
+            padding: 18px 20px 18px 55px;
+            background: var(--bg-glass);
+            border: 1px solid var(--border-glass);
+            border-radius: 15px;
+            font-size: 1rem;
+            color: var(--text-light);
+            transition: all 0.3s ease;
+            font-family: inherit;
+        }
+
+        #search-bar::placeholder {
+            color: rgba(255,255,255,0.5);
+        }
+
+        #search-bar:focus {
+            outline: none;
+            border-color: var(--accent-color);
+            box-shadow: 0 0 0 4px rgba(255, 107, 107, 0.3);
+            background: rgba(0,0,0,0.2);
+        }
+
+        .search-icon {
+            position: absolute;
+            top: 50%;
+            left: 20px;
+            transform: translateY(-50%);
+            color: rgba(255,255,255,0.6);
+            font-size: 1.2rem;
+            pointer-events: none;
+        }
+
+        .tools-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 35px;
+        }
+
+        #no-results-message {
+            display: none;
+            text-align: center;
+            margin-top: 40px;
+            font-size: 1.2rem;
+            color: rgba(255,255,255,0.8);
+        }
+
+        .tool-card {
+            background: var(--bg-glass);
+            border: 1px solid var(--border-glass);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-radius: 20px;
+            padding: 35px;
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.15);
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .tool-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 0 40px rgba(255,255,255,0.2), 0 12px 40px 0 rgba(0, 0, 0, 0.2);
+            border-color: rgba(255, 255, 255, 0.3);
+        }
+
+        .tool-card-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .tool-icon {
+            font-size: 2.5rem;
+            color: var(--accent-color);
+            width: 60px;
+            height: 60px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            margin-right: 20px;
+            flex-shrink: 0;
+        }
+
+        .tool-card h3 {
+            font-size: 1.6rem;
+            font-weight: 600;
+            color: white;
+        }
+
+        .tool-card p {
+            color: var(--text-light);
+            margin-bottom: 25px;
+            line-height: 1.7;
+            font-weight: 300;
+            flex-grow: 1;
+        }
+
+        .launch-tool-link {
+            color: var(--accent-color);
+            font-weight: 600;
+            text-decoration: none;
+            align-self: flex-start;
+            transition: color 0.3s ease;
+        }
+
+        .tool-card:hover .launch-tool-link {
+            color: white;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 1000;
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .modal-content {
+            background: rgba(40, 42, 54, 0.8);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            margin: 3% auto;
+            padding: 40px;
+            border-radius: 20px;
+            width: 90%;
+            max-width: 800px;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+            animation: modalSlideIn 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+            color: var(--text-light);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+        }
+        
+        .modal-content h2 {
+            font-size: 2rem;
+            margin-bottom: 30px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            color: white;
+        }
+        
+        .modal-content h2 i { color: var(--accent-color); }
+
+        @keyframes modalSlideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-50px) scale(0.95);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: rgba(255,255,255,0.5);
+            transition: all 0.3s ease;
+            width: 40px;
+            height: 40px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+        }
+
+        .close-btn:hover {
+            color: white;
+            background: var(--accent-color);
+            transform: rotate(90deg);
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: 600;
+            color: rgba(255,255,255,0.8);
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 15px;
+            background: rgba(0,0,0,0.2);
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 10px;
+            font-size: 1rem;
+            color: var(--text-light);
+            transition: all 0.3s ease;
+            font-family: inherit;
+        }
+        
+        .form-group select { 
+            appearance: none; 
+            background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%23ffffff' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M2 5l6 6 6-6'/%3e%3c/svg%3e"); 
+            background-repeat: no-repeat; 
+            background-position: right 15px center; 
+            background-size: 1em; 
+        }
+        .form-group select option { 
+            background: #282a36; 
+            color: var(--text-light); 
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--accent-color);
+            box-shadow: 0 0 0 3px rgba(255, 107, 107, 0.3);
+            background: rgba(0,0,0,0.3);
+        }
+
+        .form-group textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .generate-btn {
+            background: linear-gradient(135deg, var(--accent-color) 0%, #ff8a8a 100%);
+            color: white;
+            border: none;
+            padding: 16px 30px;
+            border-radius: 12px;
+            cursor: pointer;
+            font-size: 1.1rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            width: 100%;
+            margin-bottom: 20px;
+            letter-spacing: 0.5px;
+        }
+
+        .generate-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(255, 107, 107, 0.3);
+        }
+        
+        .generate-btn:disabled { 
+            background: #555; 
+            color: #999; 
+            cursor: not-allowed; 
+            transform: none; 
+            box-shadow: none; 
+        }
+
+        .result-container {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 15px;
+            padding: 30px;
+            margin-top: 30px;
+            display: none;
+            position: relative;
+        }
+
+        .result-header { 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+            margin-bottom: 15px; 
+        }
+        .result-header h4 { 
+            color: white; 
+            font-size: 1.3rem; 
+            margin: 0; 
+        }
+        .result-actions { 
+            display: flex; 
+            gap: 10px; 
+        }
+
+        .result-text {
+            line-height: 1.8;
+            color: var(--text-light);
+            white-space: pre-wrap;
+            background: rgba(0,0,0,0.2);
+            padding: 20px;
+            border-radius: 10px;
+        }
+
+        .action-btn {
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .action-btn i { font-size: 1em; }
+        .action-btn:hover { 
+            background: var(--secondary-color); 
+            transform: translateY(-2px); 
+        }
+        .action-btn.copy-btn.copied { 
+            background: var(--success-color); 
+        }
+
+        .loading {
+            display: none;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .loader {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            margin: 20px auto;
+        }
+        .loader div {
+            width: 12px;
+            height: 12px;
+            background-color: var(--accent-color);
+            border-radius: 50%;
+            animation: bounce 1.4s infinite ease-in-out both;
+        }
+        .loader .dot1 { animation-delay: -0.32s; }
+        .loader .dot2 { animation-delay: -0.16s; }
+
+        @keyframes bounce {
+            0%, 80%, 100% { transform: scale(0); }
+            40% { transform: scale(1.0); }
+        }
+
+        .error-message {
+            background: rgba(255, 107, 107, 0.2);
+            color: #ffb8b8;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 15px;
+            display: none;
+            border-left: 4px solid var(--accent-color);
+        }
+
+        @media (max-width: 768px) {
+            .logo { font-size: 2.5rem; }
+            .tagline { font-size: 1rem; }
+            .tools-grid { grid-template-columns: 1fr; gap: 25px; }
+            .modal-content { margin: 5% auto; padding: 25px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">🚀 ARN Tools</div>
+            <div class="tagline">Your Ultimate AI-Powered Content Creation Toolkit</div>
+        </header>
+        
+        <div class="search-container">
+            <i class="fa-solid fa-search search-icon"></i>
+            <input type="search" id="search-bar" placeholder="Search for a tool...">
+        </div>
+
+        <div class="tools-grid">
+            <!-- Original Tools -->
+            <div class="tool-card" onclick="openModal('script-generator')">
+                <div class="tool-card-header">
+                    <div class="tool-icon"><i class="fa-solid fa-file-pen"></i></div>
+                    <h3>YouTube Script Generator</h3>
+                </div>
+                <p>Generate engaging YouTube video scripts tailored to your topic and audience.</p>
+                <a href="#" class="launch-tool-link">Launch Tool &rarr;</a>
+            </div>
+
+            <div class="tool-card" onclick="openModal('idea-generator')">
+                <div class="tool-card-header">
+                    <div class="tool-icon"><i class="fa-solid fa-lightbulb"></i></div>
+                    <h3>Creative Idea Generator</h3>
+                </div>
+                <p>Get fresh, creative ideas for your content, campaigns, and projects.</p>
+                <a href="#" class="launch-tool-link">Launch Tool &rarr;</a>
+            </div>
+
+            <div class="tool-card" onclick="openModal('email-writer')">
+                <div class="tool-card-header">
+                    <div class="tool-icon"><i class="fa-solid fa-envelope-open-text"></i></div>
+                    <h3>Email Writer</h3>
+                </div>
+                <p>Craft professional and compelling emails for any purpose.</p>
+                <a href="#" class="launch-tool-link">Launch Tool &rarr;</a>
+            </div>
+
+            <div class="tool-card" onclick="openModal('resume-writer')">
+                <div class="tool-card-header">
+                    <div class="tool-icon"><i class="fa-solid fa-file-invoice"></i></div>
+                    <h3>Resume Writer</h3>
+                </div>
+                <p>Create professional resumes that stand out to employers.</p>
+                <a href="#" class="launch-tool-link">Launch Tool &rarr;</a>
+            </div>
+
+            <div class="tool-card" onclick="openModal('video-ideas')">
+                <div class="tool-card-header">
+                    <div class="tool-icon"><i class="fa-solid fa-film"></i></div>
+                    <h3>YouTube Video Ideas</h3>
+                </div>
+                <p>Discover trending video ideas perfect for your YouTube channel.</p>
+                <a href="#" class="launch-tool-link">Launch Tool &rarr;</a>
+            </div>
+
+            <!-- New Tools -->
+            <div class="tool-card" onclick="openModal('blog-writer')">
+                <div class="tool-card-header">
+                    <div class="tool-icon"><i class="fa-solid fa-newspaper"></i></div>
+                    <h3>Blog Post Writer</h3>
+                </div>
+                <p>Create engaging, SEO-optimized blog posts on any topic.</p>
+                <a href="#" class="launch-tool-link">Launch Tool &rarr;</a>
+            </div>
+
+            <div class="tool-card" onclick="openModal('story-generator')">
+                <div class="tool-card-header">
+                    <div class="tool-icon"><i class="fa-solid fa-book"></i></div>
+                    <h3>Story Generator</h3>
+                </div>
+                <p>Generate creative stories across various genres and themes.</p>
+                <a href="#" class="launch-tool-link">Launch Tool &rarr;</a>
+            </div>
+
+            <div class="tool-card" onclick="openModal('poem-writer')">
+                <div class="tool-card-header">
+                    <div class="tool-icon"><i class="fa-solid fa-pen-fancy"></i></div>
+                    <h3>Poem Writer</h3>
+                </div>
+                <p>Create beautiful poetry in various styles and forms.</p>
+                <a href="#" class="launch-tool-link">Launch Tool &rarr;</a>
+            </div>
+
+            <div class="tool-card" onclick="openModal('song-writer')">
+                <div class="tool-card-header">
+                    <div class="tool-icon"><i class="fa-solid fa-music"></i></div>
+                    <h3>Song Writer</h3>
+                </div>
+                <p>Write original song lyrics for any genre or mood.</p>
+                <a href="#" class="launch-tool-link">Launch Tool &rarr;</a>
+            </div>
+
+            <div class="tool-card" onclick="openModal('tone-changer')">
+                <div class="tool-card-header">
+                    <div class="tool-icon"><i class="fa-solid fa-exchange-alt"></i></div>
+                    <h3>Tone Changer</h3>
+                </div>
+                <p>Transform your text's tone and style to match any context.</p>
+                <a href="#" class="launch-tool-link">Launch Tool &rarr;</a>
+            </div>
+
+            <div class="tool-card" onclick="openModal('grammar-corrector')">
+                <div class="tool-card-header">
+                    <div class="tool-icon"><i class="fa-solid fa-check-double"></i></div>
+                    <h3>Grammar Corrector</h3>
+                </div>
+                <p>Fix grammar, spelling, and improve your writing quality.</p>
+                <a href="#" class="launch-tool-link">Launch Tool &rarr;</a>
+            </div>
+
+            <div class="tool-card" onclick="openModal('thumbnail-prompt')">
+                <div class="tool-card-header">
+                    <div class="tool-icon"><i class="fa-solid fa-image"></i></div>
+                    <h3>YouTube Thumbnail Prompt Generator</h3>
+                </div>
+                <p>Generate detailed AI prompts for creating eye-catching YouTube thumbnails.</p>
+                <a href="#" class="launch-tool-link">Launch Tool &rarr;</a>
+            </div>
+        </div>
+        
+        <div id="no-results-message">
+            <p>🤔 No tools found matching your search.</p>
+        </div>
+    </div>
+
+    <!-- All Modals -->
+    <!-- Original Modals -->
+    <div id="script-generator" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal('script-generator')">&times;</span>
+            <h2><i class="fa-solid fa-file-pen"></i> YouTube Script Generator</h2>
+            
+            <form id="script-form">
+                <div class="form-group">
+                    <label for="video-topic">Video Topic</label>
+                    <input type="text" id="video-topic" placeholder="Enter your video topic..." required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="video-duration">Target Duration</label>
+                    <select id="video-duration" required>
+                        <option value="">Select duration</option>
+                        <option value="1-3 minutes">1-3 minutes (Short)</option>
+                        <option value="5-10 minutes">5-10 minutes (Medium)</option>
+                        <option value="15-20 minutes">15-20 minutes (Long)</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="target-audience">Target Audience</label>
+                    <input type="text" id="target-audience" placeholder="e.g., Young adults, professionals, students...">
+                </div>
+                
+                <div class="form-group">
+                    <label for="video-style">Video Style</label>
+                    <select id="video-style">
+                        <option value="educational">Educational</option>
+                        <option value="entertaining">Entertaining</option>
+                        <option value="tutorial">Tutorial/How-to</option>
+                        <option value="review">Review</option>
+                        <option value="vlog">Vlog</option>
+                    </select>
+                </div>
+                
+                <button type="submit" class="generate-btn">Generate Script</button>
+            </form>
+            
+            <div class="loading" id="script-loading">
+                <div class="loader">
+                    <div class="dot1"></div>
+                    <div class="dot2"></div>
+                    <div class="dot3"></div>
+                </div>
+                <p>Generating your script...</p>
+            </div>
+            
+            <div class="error-message" id="script-error"></div>
+            
+            <div class="result-container" id="script-result">
+                <div class="result-header">
+                    <h4>Your Generated Script</h4>
+                    <div class="result-actions">
+                        <button class="action-btn copy-btn" onclick="copyToClipboard('script-text', this)">
+                            <i class="fa-solid fa-copy"></i> Copy
+                        </button>
+                        <button class="action-btn" onclick="downloadText('script-text', 'youtube-script.txt')">
+                            <i class="fa-solid fa-download"></i> Download
+                        </button>
+                    </div>
+                </div>
+                <div class="result-text" id="script-text"></div>
+            </div>
+        </div>
+    </div>
+
+    <div id="idea-generator" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal('idea-generator')">&times;</span>
+            <h2><i class="fa-solid fa-lightbulb"></i> Creative Idea Generator</h2>
+            
+            <form id="idea-form">
+                <div class="form-group">
+                    <label for="idea-category">Category</label>
+                    <select id="idea-category" required>
+                        <option value="">Select category</option>
+                        <option value="content marketing">Content Marketing</option>
+                        <option value="social media">Social Media</option>
+                        <option value="business">Business Ideas</option>
+                        <option value="creative writing">Creative Writing</option>
+                        <option value="youtube videos">YouTube Videos</option>
+                        <option value="blog topics">Blog Topics</option>
+                        <option value="product development">Product Development</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="idea-context">Context/Industry</label>
+                    <input type="text" id="idea-context" placeholder="e.g., Technology, Health, Education...">
+                </div>
+                
+                <div class="form-group">
+                    <label for="idea-count">Number of Ideas</label>
+                    <select id="idea-count">
+                        <option value="5">5 Ideas</option>
+                        <option value="10">10 Ideas</option>
+                        <option value="15">15 Ideas</option>
+                        <option value="20">20 Ideas</option>
+                    </select>
+                </div>
+                
+                <button type="submit" class="generate-btn">Generate Ideas</button>
+            </form>
+            
+            <div class="loading" id="idea-loading">
+                <div class="loader">
+                    <div class="dot1"></div>
+                    <div class="dot2"></div>
+                    <div class="dot3"></div>
+                </div>
+                <p>Generating creative ideas...</p>
+            </div>
+            
+            <div class="error-message" id="idea-error"></div>
+            
+            <div class="result-container" id="idea-result">
+                <div class="result-header">
+                    <h4>Your Creative Ideas</h4>
+                    <div class="result-actions">
+                        <button class="action-btn copy-btn" onclick="copyToClipboard('idea-text', this)">
+                            <i class="fa-solid fa-copy"></i> Copy
+                        </button>
+                        <button class="action-btn" onclick="downloadText('idea-text', 'creative-ideas.txt')">
+                            <i class="fa-solid fa-download"></i> Download
+                        </button>
+                    </div>
+                </div>
+                <div class="result-text" id="idea-text"></div>
+            </div>
+        </div>
+    </div>
+
+    <div id="email-writer" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal('email-writer')">&times;</span>
+            <h2><i class="fa-solid fa-envelope-open-text"></i> Email Writer</h2>
+            
+            <form id="email-form">
+                <div class="form-group">
+                    <label for="email-type">Email Type</label>
+                    <select id="email-type" required>
+                        <option value="">Select email type</option>
+                        <option value="professional">Professional/Business</option>
+                        <option value="sales">Sales/Marketing</option>
+                        <option value="follow-up">Follow-up</option>
+                        <option value="apology">Apology</option>
+                        <option value="invitation">Invitation</option>
+                        <option value="thank you">Thank You</option>
+                        <option value="cold outreach">Cold Outreach</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="email-purpose">Purpose/Subject</label>
+                    <input type="text" id="email-purpose" placeholder="What is the email about?" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="email-recipient">Recipient</label>
+                    <input type="text" id="email-recipient" placeholder="Who are you writing to?">
+                </div>
+                
+                <div class="form-group">
+                    <label for="email-tone">Tone</label>
+                    <select id="email-tone">
+                        <option value="professional">Professional</option>
+                        <option value="friendly">Friendly</option>
+                        <option value="formal">Formal</option>
+                        <option value="casual">Casual</option>
+                        <option value="persuasive">Persuasive</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="email-details">Additional Details</label>
+                    <textarea id="email-details" placeholder="Any specific points to include..."></textarea>
+                </div>
+                
+                <button type="submit" class="generate-btn">Generate Email</button>
+            </form>
+            
+            <div class="loading" id="email-loading">
+                <div class="loader">
+                    <div class="dot1"></div>
+                    <div class="dot2"></div>
+                    <div class="dot3"></div>
+                </div>
+                <p>Writing your email...</p>
+            </div>
+            
+            <div class="error-message" id="email-error"></div>
+            
+            <div class="result-container" id="email-result">
+                <div class="result-header">
+                    <h4>Your Generated Email</h4>
+                    <div class="result-actions">
+                        <button class="action-btn copy-btn" onclick="copyToClipboard('email-text', this)">
+                            <i class="fa-solid fa-copy"></i> Copy
+                        </button>
+                        <button class="action-btn" onclick="downloadText('email-text', 'email.txt')">
+                            <i class="fa-solid fa-download"></i> Download
+                        </button>
+                    </div>
+                </div>
+                <div class="result-text" id="email-text"></div>
+            </div>
+        </div>
+    </div>
+
+    <div id="resume-writer" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal('resume-writer')">&times;</span>
+            <h2><i class="fa-solid fa-file-invoice"></i> Resume Writer</h2>
+            
+            <form id="resume-form">
+                <div class="form-group">
+                    <label for="job-title">Target Job Title</label>
+                    <input type="text" id="job-title" placeholder="e.g., Software Engineer, Marketing Manager..." required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="experience-level">Experience Level</label>
+                    <select id="experience-level" required>
+                        <option value="">Select experience level</option>
+                        <option value="entry-level">Entry Level (0-2 years)</option>
+                        <option value="mid-level">Mid Level (3-5 years)</option>
+                        <option value="senior-level">Senior Level (6+ years)</option>
+                        <option value="executive">Executive Level</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="industry">Industry</label>
+                    <input type="text" id="industry" placeholder="e.g., Technology, Healthcare, Finance...">
+                </div>
+                
+                <div class="form-group">
+                    <label for="key-skills">Key Skills</label>
+                    <textarea id="key-skills" placeholder="List your main skills (comma-separated)..."></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label for="achievements">Notable Achievements</label>
+                    <textarea id="achievements" placeholder="Describe your key accomplishments..."></textarea>
+                </div>
+                
+                <button type="submit" class="generate-btn">Generate Resume</button>
+            </form>
+            
+            <div class="loading" id="resume-loading">
+                <div class="loader">
+                    <div class="dot1"></div>
+                    <div class="dot2"></div>
+                    <div class="dot3"></div>
+                </div>
+                <p>Creating your resume...</p>
+            </div>
+            
+            <div class="error-message" id="resume-error"></div>
+            
+            <div class="result-container" id="resume-result">
+                <div class="result-header">
+                    <h4>Your Generated Resume</h4>
+                    <div class="result-actions">
+                        <button class="action-btn copy-btn" onclick="copyToClipboard('resume-text', this)">
+                            <i class="fa-solid fa-copy"></i> Copy
+                        </button>
+                        <button class="action-btn" onclick="downloadText('resume-text', 'resume.txt')">
+                            <i class="fa-solid fa-download"></i> Download
+                        </button>
+                    </div>
+                </div>
+                <div class="result-text" id="resume-text"></div>
+            </div>
+        </div>
+    </div>
+
+    <div id="video-ideas" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal('video-ideas')">&times;</span>
+            <h2><i class="fa-solid fa-film"></i> YouTube Video Ideas</h2>
+            
+            <form id="video-ideas-form">
+                <div class="form-group">
+                    <label for="channel-niche">Channel Niche</label>
+                    <input type="text" id="channel-niche" placeholder="e.g., Gaming, Cooking, Tech Reviews..." required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="content-type">Content Type</label>
+                    <select id="content-type" required>
+                        <option value="">Select content type</option>
+                        <option value="tutorial">Tutorial/How-to</option>
+                        <option value="review">Reviews</option>
+                        <option value="entertainment">Entertainment</option>
+                        <option value="educational">Educational</option>
+                        <option value="vlog">Vlog</option>
+                        <option value="challenge">Challenge</option>
+                        <option value="reaction">Reaction</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="target-demo">Target Audience</label>
+                    <input type="text" id="target-demo" placeholder="e.g., Teenagers, Young adults, Professionals...">
+                </div>
+                
+                <div class="form-group">
+                    <label for="trending-topics">Current Interests/Trends</label>
+                    <textarea id="trending-topics" placeholder="What's trending in your niche right now?"></textarea>
+                </div>
+                
+                <button type="submit" class="generate-btn">Generate Video Ideas</button>
+            </form>
+            
+            <div class="loading" id="video-ideas-loading">
+                <div class="loader">
+                    <div class="dot1"></div>
+                    <div class="dot2"></div>
+                    <div class="dot3"></div>
+                </div>
+                <p>Generating video ideas...</p>
+            </div>
+            
+            <div class="error-message" id="video-ideas-error"></div>
+            
+            <div class="result-container" id="video-ideas-result">
+                <div class="result-header">
+                    <h4>Your Video Ideas</h4>
+                    <div class="result-actions">
+                        <button class="action-btn copy-btn" onclick="copyToClipboard('video-ideas-text', this)">
+                            <i class="fa-solid fa-copy"></i> Copy
+                        </button>
+                        <button class="action-btn" onclick="downloadText('video-ideas-text', 'video-ideas.txt')">
+                            <i class="fa-solid fa-download"></i> Download
+                        </button>
+                    </div>
+                </div>
+                <div class="result-text" id="video-ideas-text"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- New Tool Modals -->
+    <div id="blog-writer" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal('blog-writer')">&times;</span>
+            <h2><i class="fa-solid fa-newspaper"></i> Blog Post Writer</h2>
+            
+            <form id="blog-form">
+                <div class="form-group">
+                    <label for="blog-topic">Blog Topic</label>
+                    <input type="text" id="blog-topic" placeholder="Enter your blog post topic..." required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="blog-length">Post Length</label>
+                    <select id="blog-length" required>
+                        <option value="">Select length</option>
+                        <option value="short">Short (500-800 words)</option>
+                        <option value="medium">Medium (1000-1500 words)</option>
+                        <option value="long">Long (2000+ words)</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="blog-audience">Target Audience</label>
+                    <input type="text" id="blog-audience" placeholder="Who is your target audience?">
+                </div>
+                
+                <div class="form-group">
+                    <label for="blog-keywords">Keywords (SEO)</label>
+                    <input type="text" id="blog-keywords" placeholder="Enter keywords separated by commas...">
+                </div>
+                
+                <div class="form-group">
+                    <label for="blog-tone">Writing Tone</label>
+                    <select id="blog-tone">
+                        <option value="professional">Professional</option>
+                        <option value="conversational">Conversational</option>
+                        <option value="informative">Informative</option>
+                        <option value="engaging">Engaging</option>
+                        <option value="authoritative">Authoritative</option>
+                    </select>
+                </div>
+                
+                <button type="submit" class="generate-btn">Generate Blog Post</button>
+            </form>
+            
+            <div class="loading" id="blog-loading">
+                <div class="loader">
+                    <div class="dot1"></div>
+                    <div class="dot2"></div>
+                    <div class="dot3"></div>
+                </div>
+                <p>Writing your blog post...</p>
+            </div>
+            
+            <div class="error-message" id="blog-error"></div>
+            
+            <div class="result-container" id="blog-result">
+                <div class="result-header">
+                    <h4>Your Blog Post</h4>
+                    <div class="result-actions">
+                        <button class="action-btn copy-btn" onclick="copyToClipboard('blog-text', this)">
+                            <i class="fa-solid fa-copy"></i> Copy
+                        </button>
+                        <button class="action-btn" onclick="downloadText('blog-text', 'blog-post.txt')">
+                            <i class="fa-solid fa-download"></i> Download
+                        </button>
+                    </div>
+                </div>
+                <div class="result-text" id="blog-text"></div>
+            </div>
+        </div>
+    </div>
+
+    <div id="story-generator" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal('story-generator')">&times;</span>
+            <h2><i class="fa-solid fa-book"></i> Story Generator</h2>
+            
+            <form id="story-form">
+                <div class="form-group">
+                    <label for="story-genre">Genre</label>
+                    <select id="story-genre" required>
+                        <option value="">Select genre</option>
+                        <option value="fantasy">Fantasy</option>
+                        <option value="sci-fi">Science Fiction</option>
+                        <option value="mystery">Mystery</option>
+                        <option value="romance">Romance</option>
+                        <option value="horror">Horror</option>
+                        <option value="adventure">Adventure</option>
+                        <option value="drama">Drama</option>
+                        <option value="comedy">Comedy</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="story-length">Story Length</label>
+                    <select id="story-length" required>
+                        <option value="">Select length</option>
+                        <option value="flash">Flash Fiction (100-300 words)</option>
+                        <option value="short">Short Story (500-1000 words)</option>
+                        <option value="medium">Medium Story (1500-2500 words)</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="story-theme">Theme/Topic</label>
+                    <input type="text" id="story-theme" placeholder="e.g., friendship, betrayal, discovery...">
+                </div>
+                
+                <div class="form-group">
+                    <label for="story-setting">Setting</label>
+                    <input type="text" id="story-setting" placeholder="Where does the story take place?">
+                </div>
+                
+                <div class="form-group">
+                    <label for="story-character">Main Character</label>
+                    <input type="text" id="story-character" placeholder="Describe your main character...">
+                </div>
+                
+                <button type="submit" class="generate-btn">Generate Story</button>
+            </form>
+            
+            <div class="loading" id="story-loading">
+                <div class="loader">
+                    <div class="dot1"></div>
+                    <div class="dot2"></div>
+                    <div class="dot3"></div>
+                </div>
+                <p>Creating your story...</p>
+            </div>
+            
+            <div class="error-message" id="story-error"></div>
+            
+            <div class="result-container" id="story-result">
+                <div class="result-header">
+                    <h4>Your Generated Story</h4>
+                    <div class="result-actions">
+                        <button class="action-btn copy-btn" onclick="copyToClipboard('story-text', this)">
+                            <i class="fa-solid fa-copy"></i> Copy
+                        </button>
+                        <button class="action-btn" onclick="downloadText('story-text', 'story.txt')">
+                            <i class="fa-solid fa-download"></i> Download
+                        </button>
+                    </div>
+                </div>
+                <div class="result-text" id="story-text"></div>
+            </div>
+        </div>
+    </div>
+
+    <div id="poem-writer" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal('poem-writer')">&times;</span>
+            <h2><i class="fa-solid fa-pen-fancy"></i> Poem Writer</h2>
+            
+            <form id="poem-form">
+                <div class="form-group">
+                    <label for="poem-style">Poem Style</label>
+                    <select id="poem-style" required>
+                        <option value="">Select style</option>
+                        <option value="haiku">Haiku</option>
+                        <option value="sonnet">Sonnet</option>
+                        <option value="free-verse">Free Verse</option>
+                        <option value="limerick">Limerick</option>
+                        <option value="ballad">Ballad</option>
+                        <option value="acrostic">Acrostic</option>
+                        <option value="rhyming">Rhyming Poem</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="poem-theme">Theme/Subject</label>
+                    <input type="text" id="poem-theme" placeholder="What should the poem be about?" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="poem-mood">Mood/Tone</label>
+                    <select id="poem-mood">
+                        <option value="happy">Happy/Joyful</option>
+                        <option value="melancholic">Melancholic/Sad</option>
+                        <option value="romantic">Romantic</option>
+                        <option value="inspirational">Inspirational</option>
+                        <option value="mysterious">Mysterious</option>
+                        <option value="peaceful">Peaceful</option>
+                        <option value="dramatic">Dramatic</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="poem-keywords">Keywords to Include</label>
+                    <input type="text" id="poem-keywords" placeholder="Specific words to include (optional)...">
+                </div>
+                
+                <button type="submit" class="generate-btn">Generate Poem</button>
+            </form>
+            
+            <div class="loading" id="poem-loading">
+                <div class="loader">
+                    <div class="dot1"></div>
+                    <div class="dot2"></div>
+                    <div class="dot3"></div>
+                </div>
+                <p>Crafting your poem...</p>
+            </div>
+            
+            <div class="error-message" id="poem-error"></div>
+            
+            <div class="result-container" id="poem-result">
+                <div class="result-header">
+                    <h4>Your Generated Poem</h4>
+                    <div class="result-actions">
+                        <button class="action-btn copy-btn" onclick="copyToClipboard('poem-text', this)">
+                            <i class="fa-solid fa-copy"></i> Copy
+                        </button>
+                        <button class="action-btn" onclick="downloadText('poem-text', 'poem.txt')">
+                            <i class="fa-solid fa-download"></i> Download
+                        </button>
+                    </div>
+                </div>
+                <div class="result-text" id="poem-text"></div>
+            </div>
+        </div>
+    </div>
+
+    <div id="song-writer" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal('song-writer')">&times;</span>
+            <h2><i class="fa-solid fa-music"></i> Song Writer</h2>
+            
+            <form id="song-form">
+                <div class="form-group">
+                    <label for="song-genre">Genre</label>
+                    <select id="song-genre" required>
+                        <option value="">Select genre</option>
+                        <option value="pop">Pop</option>
+                        <option value="rock">Rock</option>
+                        <option value="hip-hop">Hip Hop</option>
+                        <option value="country">Country</option>
+                        <option value="folk">Folk</option>
+                        <option value="r&b">R&B</option>
+                        <option value="electronic">Electronic</option>
+                        <option value="indie">Indie</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="song-theme">Song Theme</label>
+                    <input type="text" id="song-theme" placeholder="What's the song about?" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="song-mood">Mood/Emotion</label>
+                    <select id="song-mood">
+                        <option value="upbeat">Upbeat/Happy</option>
+                        <option value="sad">Sad/Emotional</option>
+                        <option value="romantic">Romantic/Love</option>
+                        <option value="angry">Angry/Rebellious</option>
+                        <option value="nostalgic">Nostalgic</option>
+                        <option value="empowering">Empowering</option>
+                        <option value="chill">Chill/Relaxed</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="song-structure">Song Structure</label>
+                    <select id="song-structure">
+                        <option value="verse-chorus">Verse-Chorus-Bridge</option>
+                        <option value="simple">Simple (Verse-Chorus)</option>
+                        <option value="complex">Complex Structure</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="song-inspiration">Inspiration/Story</label>
+                    <textarea id="song-inspiration" placeholder="Any specific story or message you want to convey?"></textarea>
+                </div>
+                
+                <button type="submit" class="generate-btn">Generate Song</button>
+            </form>
+            
+            <div class="loading" id="song-loading">
+                <div class="loader">
+                    <div class="dot1"></div>
+                    <div class="dot2"></div>
+                    <div class="dot3"></div>
+                </div>
+                <p>Writing your song...</p>
+            </div>
+            
+            <div class="error-message" id="song-error"></div>
+            
+            <div class="result-container" id="song-result">
+                <div class="result-header">
+                    <h4>Your Generated Song</h4>
+                    <div class="result-actions">
+                        <button class="action-btn copy-btn" onclick="copyToClipboard('song-text', this)">
+                            <i class="fa-solid fa-copy"></i> Copy
+                        </button>
+                        <button class="action-btn" onclick="downloadText('song-text', 'song-lyrics.txt')">
+                            <i class="fa-solid fa-download"></i> Download
+                        </button>
+                    </div>
+                </div>
+                <div class="result-text" id="song-text"></div>
+            </div>
+        </div>
+    </div>
+
+    <div id="tone-changer" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal('tone-changer')">&times;</span>
+            <h2><i class="fa-solid fa-exchange-alt"></i> Tone Changer</h2>
+            
+            <form id="tone-form">
+                <div class="form-group">
+                    <label for="original-text">Original Text</label>
+                    <textarea id="original-text" placeholder="Paste your text here..." required></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label for="target-tone">Target Tone</label>
+                    <select id="target-tone" required>
+                        <option value="">Select tone</option>
+                        <option value="professional">Professional</option>
+                        <option value="casual">Casual</option>
+                        <option value="friendly">Friendly</option>
+                        <option value="formal">Formal</option>
+                        <option value="persuasive">Persuasive</option>
+                        <option value="humorous">Humorous</option>
+                        <option value="serious">Serious</option>
+                        <option value="enthusiastic">Enthusiastic</option>
+                        <option value="empathetic">Empathetic</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="target-audience-tone">Target Audience</label>
+                    <input type="text" id="target-audience-tone" placeholder="Who is the intended audience?">
+                </div>
+                
+                <div class="form-group">
+                    <label for="context">Context/Purpose</label>
+                    <input type="text" id="context" placeholder="Where will this text be used?">
+                </div>
+                
+                <button type="submit" class="generate-btn">Change Tone</button>
+            </form>
+            
+            <div class="loading" id="tone-loading">
+                <div class="loader">
+                    <div class="dot1"></div>
+                    <div class="dot2"></div>
+                    <div class="dot3"></div>
+                </div>
+                <p>Transforming your text...</p>
+            </div>
+            
+            <div class="error-message" id="tone-error"></div>
+            
+            <div class="result-container" id="tone-result">
+                <div class="result-header">
+                    <h4>Transformed Text</h4>
+                    <div class="result-actions">
+                        <button class="action-btn copy-btn" onclick="copyToClipboard('tone-text', this)">
+                            <i class="fa-solid fa-copy"></i> Copy
+                        </button>
+                        <button class="action-btn" onclick="downloadText('tone-text', 'transformed-text.txt')">
+                            <i class="fa-solid fa-download"></i> Download
+                        </button>
+                    </div>
+                </div>
+                <div class="result-text" id="tone-text"></div>
+            </div>
+        </div>
+    </div>
+
+    <div id="grammar-corrector" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal('grammar-corrector')">&times;</span>
+            <h2><i class="fa-solid fa-check-double"></i> Grammar Corrector</h2>
+            
+            <form id="grammar-form">
+                <div class="form-group">
+                    <label for="text-to-correct">Text to Correct</label>
+                    <textarea id="text-to-correct" placeholder="Paste your text here for grammar checking..." required></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label for="correction-type">Correction Type</label>
+                    <select id="correction-type" required>
+                        <option value="full">Full Correction (Grammar + Style)</option>
+                        <option value="grammar-only">Grammar Only</option>
+                        <option value="spelling-only">Spelling Only</option>
+                        <option value="punctuation">Punctuation</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="writing-style">Writing Style</label>
+                    <select id="writing-style">
+                        <option value="standard">Standard</option>
+                        <option value="academic">Academic</option>
+                        <option value="business">Business</option>
+                        <option value="creative">Creative</option>
+                        <option value="casual">Casual</option>
+                    </select>
+                </div>
+                
+                <button type="submit" class="generate-btn">Correct Text</button>
+            </form>
+            
+            <div class="loading" id="grammar-loading">
+                <div class="loader">
+                    <div class="dot1"></div>
+                    <div class="dot2"></div>
+                    <div class="dot3"></div>
+                </div>
+                <p>Correcting your text...</p>
+            </div>
+            
+            <div class="error-message" id="grammar-error"></div>
+            
+            <div class="result-container" id="grammar-result">
+                <div class="result-header">
+                    <h4>Corrected Text</h4>
+                    <div class="result-actions">
+                        <button class="action-btn copy-btn" onclick="copyToClipboard('grammar-text', this)">
+                            <i class="fa-solid fa-copy"></i> Copy
+                        </button>
+                        <button class="action-btn" onclick="downloadText('grammar-text', 'corrected-text.txt')">
+                            <i class="fa-solid fa-download"></i> Download
+                        </button>
+                    </div>
+                </div>
+                <div class="result-text" id="grammar-text"></div>
+            </div>
+        </div>
+    </div>
+
+    <div id="thumbnail-prompt" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal('thumbnail-prompt')">&times;</span>
+            <h2><i class="fa-solid fa-image"></i> YouTube Thumbnail Prompt Generator</h2>
+            
+            <form id="thumbnail-form">
+                <div class="form-group">
+                    <label for="video-title-thumb">Video Title</label>
+                    <input type="text" id="video-title-thumb" placeholder="Enter your video title..." required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="video-category">Video Category</label>
+                    <select id="video-category" required>
+                        <option value="">Select category</option>
+                        <option value="gaming">Gaming</option>
+                        <option value="tech">Tech/Reviews</option>
+                        <option value="lifestyle">Lifestyle/Vlog</option>
+                        <option value="educational">Educational/Tutorial</option>
+                        <option value="cooking">Cooking/Food</option>
+                        <option value="fitness">Fitness/Health</option>
+                        <option value="music">Music</option>
+                        <option value="comedy">Comedy/Entertainment</option>
+                        <option value="travel">Travel</option>
+                        <option value="business">Business/Finance</option>
+                        <option value="science">Science</option>
+                        <option value="art">Art/Creative</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="thumbnail-style">Thumbnail Style</label>
+                    <select id="thumbnail-style" required>
+                        <option value="">Select style</option>
+                        <option value="minimalist">Minimalist/Clean</option>
+                        <option value="bold">Bold/Eye-catching</option>
+                        <option value="professional">Professional</option>
+                        <option value="fun">Fun/Playful</option>
+                        <option value="dramatic">Dramatic/Cinematic</option>
+                        <option value="colorful">Bright/Colorful</option>
+                        <option value="dark">Dark/Moody</option>
+                        <option value="retro">Retro/Vintage</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="main-subject">Main Subject/Focus</label>
+                    <input type="text" id="main-subject" placeholder="e.g., person, product, object, concept..." required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="color-scheme">Preferred Color Scheme</label>
+                    <select id="color-scheme">
+                        <option value="any">Any Colors</option>
+                        <option value="red-yellow">Red & Yellow (High Energy)</option>
+                        <option value="blue-white">Blue & White (Clean/Tech)</option>
+                        <option value="orange-black">Orange & Black (Bold)</option>
+                        <option value="green-white">Green & White (Fresh/Natural)</option>
+                        <option value="purple-pink">Purple & Pink (Creative)</option>
+                        <option value="monochrome">Black & White</option>
+                        <option value="neon">Neon/Bright Colors</option>
+                        <option value="pastel">Pastel Colors</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="emotion-expression">Emotion/Expression</label>
+                    <select id="emotion-expression">
+                        <option value="excited">Excited/Surprised</option>
+                        <option value="confident">Confident/Determined</option>
+                        <option value="happy">Happy/Smiling</option>
+                        <option value="serious">Serious/Focused</option>
+                        <option value="shocked">Shocked/Amazed</option>
+                        <option value="curious">Curious/Thinking</option>
+                        <option value="cool">Cool/Relaxed</option>
+                        <option value="mysterious">Mysterious</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="text-overlay">Text Overlay</label>
+                    <select id="text-overlay">
+                        <option value="yes">Yes, include text</option>
+                        <option value="no">No text overlay</option>
+                        <option value="minimal">Minimal text only</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="background-setting">Background/Setting</label>
+                    <input type="text" id="background-setting" placeholder="e.g., studio, outdoor, abstract, gradient...">
+                </div>
+                
+                <div class="form-group">
+                    <label for="special-effects">Special Effects (Optional)</label>
+                    <input type="text" id="special-effects" placeholder="e.g., glow, particles, lightning, fire...">
+                </div>
+                
+                <button type="submit" class="generate-btn">Generate Thumbnail Prompt</button>
+            </form>
+            
+            <div class="loading" id="thumbnail-loading">
+                <div class="loader">
+                    <div class="dot1"></div>
+                    <div class="dot2"></div>
+                    <div class="dot3"></div>
+                </div>
+                <p>Creating your thumbnail prompt...</p>
+            </div>
+            
+            <div class="error-message" id="thumbnail-error"></div>
+            
+            <div class="result-container" id="thumbnail-result">
+                <div class="result-header">
+                    <h4>Your Thumbnail Prompt</h4>
+                    <div class="result-actions">
+                        <button class="action-btn copy-btn" onclick="copyToClipboard('thumbnail-text', this)">
+                            <i class="fa-solid fa-copy"></i> Copy
+                        </button>
+                        <button class="action-btn" onclick="downloadText('thumbnail-text', 'thumbnail-prompt.txt')">
+                            <i class="fa-solid fa-download"></i> Download
+                        </button>
+                    </div>
+                </div>
+                <div class="result-text" id="thumbnail-text"></div>
+                <div style="margin-top: 20px; padding: 15px; background: rgba(255,255,255,0.05); border-radius: 10px; font-size: 0.9rem; color: rgba(255,255,255,0.7);">
+                    <strong>💡 Tip:</strong> Use this prompt with AI image generators like DALL-E, Midjourney, Stable Diffusion, or Leonardo AI to create your thumbnail!
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const API_KEY = 'AIzaSyDcDOfrpYe3-X2WfUP6ZRsc7eY7SkNPDDk'; 
+        const API_ENDPOINTS = [
+            'https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent',
+            'https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-pro:generateContent',
+            'https://generativelanguage.googleapis.com/v1beta/models/gemini-pro:generateContent'
+        ];
+
+        // Modal Functions
+        function openModal(modalId) {
+            document.getElementById(modalId).style.display = 'block';
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+
+        // Close modal when clicking outside
+        window.onclick = function(event) {
+            if (event.target.classList.contains('modal')) {
+                event.target.style.display = 'none';
+                document.body.style.overflow = 'auto';
+            }
+        }
+
+        // API Call Function
+        async function callGeminiAPI(prompt, retryCount = 0) {
+            const endpoint = API_ENDPOINTS[retryCount % API_ENDPOINTS.length];
+            
+            try {
+                const response = await fetch(`${endpoint}?key=${API_KEY}`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        contents: [{
+                            parts: [{
+                                text: prompt
+                            }]
+                        }]
+                    })
+                });
+
+                if (!response.ok) {
+                    if (retryCount < API_ENDPOINTS.length - 1) {
+                        return await callGeminiAPI(prompt, retryCount + 1);
+                    }
+                    throw new Error(`HTTP error! status: ${response.status}`);
+                }
+
+                const data = await response.json();
+                return data.candidates[0].content.parts[0].text;
+            } catch (error) {
+                if (retryCount < API_ENDPOINTS.length - 1) {
+                    return await callGeminiAPI(prompt, retryCount + 1);
+                }
+                throw error;
+            }
+        }
+
+        // Utility Functions
+        function copyToClipboard(elementId, button) {
+            const text = document.getElementById(elementId).textContent;
+            navigator.clipboard.writeText(text).then(() => {
+                const originalText = button.innerHTML;
+                button.innerHTML = '<i class="fa-solid fa-check"></i> Copied!';
+                button.classList.add('copied');
+                
+                setTimeout(() => {
+                    button.innerHTML = originalText;
+                    button.classList.remove('copied');
+                }, 2000);
+            });
+        }
+
+        function downloadText(elementId, filename) {
+            const text = document.getElementById(elementId).textContent;
+            const blob = new Blob([text], { type: 'text/plain' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = filename;
+            a.click();
+            URL.revokeObjectURL(url);
+        }
+
+        function showLoading(loadingId) {
+            document.getElementById(loadingId).style.display = 'block';
+        }
+
+        function hideLoading(loadingId) {
+            document.getElementById(loadingId).style.display = 'none';
+        }
+
+        function showError(errorId, message) {
+            const errorElement = document.getElementById(errorId);
+            errorElement.textContent = message;
+            errorElement.style.display = 'block';
+        }
+
+        function hideError(errorId) {
+            document.getElementById(errorId).style.display = 'none';
+        }
+
+        function showResult(resultId, text) {
+            const resultContainer = document.getElementById(resultId);
+            const resultText = document.getElementById(resultId.replace('-result', '-text'));
+            resultText.textContent = text;
+            resultContainer.style.display = 'block';
+        }
+
+        // Form Handlers
+        document.getElementById('script-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const topic = document.getElementById('video-topic').value;
+            const duration = document.getElementById('video-duration').value;
+            const audience = document.getElementById('target-audience').value;
+            const style = document.getElementById('video-style').value;
+            
+            showLoading('script-loading');
+            hideError('script-error');
+            
+            const prompt = `Create a ${duration} YouTube video script about "${topic}" for ${audience} audience in a ${style} style. Include engaging hooks, clear structure, and call-to-action. Make it engaging and professional.`;
+            
+            try {
+                const result = await callGeminiAPI(prompt);
+                showResult('script-result', result);
+            } catch (error) {
+                showError('script-error', 'Failed to generate script. Please try again.');
+            } finally {
+                hideLoading('script-loading');
+            }
+        });
+
+        document.getElementById('idea-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const category = document.getElementById('idea-category').value;
+            const context = document.getElementById('idea-context').value;
+            const count = document.getElementById('idea-count').value;
+            
+            showLoading('idea-loading');
+            hideError('idea-error');
+            
+            const prompt = `Generate ${count} creative ${category} ideas ${context ? 'for the ' + context + ' industry' : ''}. Make them unique, actionable, and innovative.`;
+            
+            try {
+                const result = await callGeminiAPI(prompt);
+                showResult('idea-result', result);
+            } catch (error) {
+                showError('idea-error', 'Failed to generate ideas. Please try again.');
+            } finally {
+                hideLoading('idea-loading');
+            }
+        });
+
+        document.getElementById('email-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const type = document.getElementById('email-type').value;
+            const purpose = document.getElementById('email-purpose').value;
+            const recipient = document.getElementById('email-recipient').value;
+            const tone = document.getElementById('email-tone').value;
+            const details = document.getElementById('email-details').value;
+            
+            showLoading('email-loading');
+            hideError('email-error');
+            
+            const prompt = `Write a ${type} email with a ${tone} tone about "${purpose}" ${recipient ? 'to ' + recipient : ''}. ${details ? 'Additional details: ' + details : ''} Include subject line and proper email structure.`;
+            
+            try {
+                const result = await callGeminiAPI(prompt);
+                showResult('email-result', result);
+            } catch (error) {
+                showError('email-error', 'Failed to generate email. Please try again.');
+            } finally {
+                hideLoading('email-loading');
+            }
+        });
+
+        document.getElementById('resume-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const jobTitle = document.getElementById('job-title').value;
+            const experience = document.getElementById('experience-level').value;
+            const industry = document.getElementById('industry').value;
+            const skills = document.getElementById('key-skills').value;
+            const achievements = document.getElementById('achievements').value;
+            
+            showLoading('resume-loading');
+            hideError('resume-error');
+            
+            const prompt = `Create a professional resume for a ${jobTitle} position at ${experience} level ${industry ? 'in the ' + industry + ' industry' : ''}. Skills: ${skills}. Key achievements: ${achievements}. Include all standard resume sections.`;
+            
+            try {
+                const result = await callGeminiAPI(prompt);
+                showResult('resume-result', result);
+            } catch (error) {
+                showError('resume-error', 'Failed to generate resume. Please try again.');
+            } finally {
+                hideLoading('resume-loading');
+            }
+        });
+
+        document.getElementById('video-ideas-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const niche = document.getElementById('channel-niche').value;
+            const contentType = document.getElementById('content-type').value;
+            const audience = document.getElementById('target-demo').value;
+            const trends = document.getElementById('trending-topics').value;
+            
+            showLoading('video-ideas-loading');
+            hideError('video-ideas-error');
+            
+            const prompt = `Generate 10 YouTube video ideas for a ${niche} channel focusing on ${contentType} content for ${audience}. ${trends ? 'Consider these trends: ' + trends : ''} Include catchy titles and brief descriptions.`;
+            
+            try {
+                const result = await callGeminiAPI(prompt);
+                showResult('video-ideas-result', result);
+            } catch (error) {
+                showError('video-ideas-error', 'Failed to generate video ideas. Please try again.');
+            } finally {
+                hideLoading('video-ideas-loading');
+            }
+        });
+
+        // New tool handlers
+        document.getElementById('blog-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const topic = document.getElementById('blog-topic').value;
+            const length = document.getElementById('blog-length').value;
+            const audience = document.getElementById('blog-audience').value;
+            const keywords = document.getElementById('blog-keywords').value;
+            const tone = document.getElementById('blog-tone').value;
+            
+            showLoading('blog-loading');
+            hideError('blog-error');
+            
+            const prompt = `Write a ${length} blog post about "${topic}" in a ${tone} tone ${audience ? 'for ' + audience : ''}. ${keywords ? 'Include these SEO keywords: ' + keywords : ''} Include a compelling title, introduction, body with subheadings, and conclusion.`;
+            
+            try {
+                const result = await callGeminiAPI(prompt);
+                showResult('blog-result', result);
+            } catch (error) {
+                showError('blog-error', 'Failed to generate blog post. Please try again.');
+            } finally {
+                hideLoading('blog-loading');
+            }
+        });
+
+        document.getElementById('story-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const genre = document.getElementById('story-genre').value;
+            const length = document.getElementById('story-length').value;
+            const theme = document.getElementById('story-theme').value;
+            const setting = document.getElementById('story-setting').value;
+            const character = document.getElementById('story-character').value;
+            
+            showLoading('story-loading');
+            hideError('story-error');
+            
+            const prompt = `Write a ${length} ${genre} story ${theme ? 'with the theme of ' + theme : ''} ${setting ? 'set in ' + setting : ''} ${character ? 'featuring ' + character : ''}. Create an engaging narrative with proper story structure, dialogue, and vivid descriptions.`;
+            
+            try {
+                const result = await callGeminiAPI(prompt);
+                showResult('story-result', result);
+            } catch (error) {
+                showError('story-error', 'Failed to generate story. Please try again.');
+            } finally {
+                hideLoading('story-loading');
+            }
+        });
+
+        document.getElementById('poem-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const style = document.getElementById('poem-style').value;
+            const theme = document.getElementById('poem-theme').value;
+            const mood = document.getElementById('poem-mood').value;
+            const keywords = document.getElementById('poem-keywords').value;
+            
+            showLoading('poem-loading');
+            hideError('poem-error');
+            
+            const prompt = `Write a ${style} poem about "${theme}" with a ${mood} mood. ${keywords ? 'Try to include these words: ' + keywords : ''} Follow the proper structure and rhythm for this poetry style.`;
+            
+            try {
+                const result = await callGeminiAPI(prompt);
+                showResult('poem-result', result);
+            } catch (error) {
+                showError('poem-error', 'Failed to generate poem. Please try again.');
+            } finally {
+                hideLoading('poem-loading');
+            }
+        });
+
+        document.getElementById('song-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const genre = document.getElementById('song-genre').value;
+            const theme = document.getElementById('song-theme').value;
+            const mood = document.getElementById('song-mood').value;
+            const structure = document.getElementById('song-structure').value;
+            const inspiration = document.getElementById('song-inspiration').value;
+            
+            showLoading('song-loading');
+            hideError('song-error');
+            
+            const prompt = `Write ${genre} song lyrics about "${theme}" with a ${mood} mood using ${structure} structure. ${inspiration ? 'Inspiration: ' + inspiration : ''} Include verses, chorus, and bridge as appropriate.`;
+            
+            try {
+                const result = await callGeminiAPI(prompt);
+                showResult('song-result', result);
+            } catch (error) {
+                showError('song-error', 'Failed to generate song. Please try again.');
+            } finally {
+                hideLoading('song-loading');
+            }
+        });
+
+        document.getElementById('tone-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const originalText = document.getElementById('original-text').value;
+            const targetTone = document.getElementById('target-tone').value;
+            const audience = document.getElementById('target-audience-tone').value;
+            const context = document.getElementById('context').value;
+            
+            showLoading('tone-loading');
+            hideError('tone-error');
+            
+            const prompt = `Rewrite the following text to have a ${targetTone} tone ${audience ? 'for ' + audience : ''} ${context ? 'to be used ' + context : ''}. Maintain the core message but adjust the style and language accordingly:\n\n"${originalText}"`;
+            
+            try {
+                const result = await callGeminiAPI(prompt);
+                showResult('tone-result', result);
+            } catch (error) {
+                showError('tone-error', 'Failed to change tone. Please try again.');
+            } finally {
+                hideLoading('tone-loading');
+            }
+        });
+
+        document.getElementById('grammar-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const textToCorrect = document.getElementById('text-to-correct').value;
+            const correctionType = document.getElementById('correction-type').value;
+            const writingStyle = document.getElementById('writing-style').value;
+            
+            showLoading('grammar-loading');
+            hideError('grammar-error');
+            
+            const prompt = `Perform ${correctionType} correction on the following text for ${writingStyle} writing style. Fix all errors and improve clarity while maintaining the original meaning:\n\n"${textToCorrect}"`;
+            
+            try {
+                const result = await callGeminiAPI(prompt);
+                showResult('grammar-result', result);
+            } catch (error) {
+                showError('grammar-error', 'Failed to correct text. Please try again.');
+            } finally {
+                hideLoading('grammar-loading');
+            }
+        });
+
+        document.getElementById('thumbnail-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const videoTitle = document.getElementById('video-title-thumb').value;
+            const category = document.getElementById('video-category').value;
+            const style = document.getElementById('thumbnail-style').value;
+            const subject = document.getElementById('main-subject').value;
+            const colorScheme = document.getElementById('color-scheme').value;
+            const emotion = document.getElementById('emotion-expression').value;
+            const textOverlay = document.getElementById('text-overlay').value;
+            const background = document.getElementById('background-setting').value;
+            const effects = document.getElementById('special-effects').value;
+            
+            showLoading('thumbnail-loading');
+            hideError('thumbnail-error');
+            
+            const prompt = `Create a detailed AI image prompt for a ${style} YouTube thumbnail for a ${category} video titled "${videoTitle}". 
+
+Main subject: ${subject} with ${emotion} expression
+${colorScheme !== 'any' ? `Color scheme: ${colorScheme}` : ''}
+${background ? `Background: ${background}` : ''}
+${effects ? `Special effects: ${effects}` : ''}
+${textOverlay === 'yes' ? 'Include bold, readable text overlay' : textOverlay === 'minimal' ? 'Include minimal text' : 'No text overlay'}
+
+Generate a comprehensive prompt that includes:
+1. Composition and layout details
+2. Lighting and visual effects
+3. Style specifications
+4. Technical requirements (16:9 aspect ratio, high resolution)
+5. Specific instructions for maximum click-through appeal
+
+Format as a ready-to-use AI image generation prompt.`;
+            
+            try {
+                const result = await callGeminiAPI(prompt);
+                showResult('thumbnail-result', result);
+            } catch (error) {
+                showError('thumbnail-error', 'Failed to generate thumbnail prompt. Please try again.');
+            } finally {
+                hideLoading('thumbnail-loading');
+            }
+        });
+
+        // Search Functionality
+        document.addEventListener('DOMContentLoaded', () => {
+            const searchBar = document.getElementById('search-bar');
+            const toolCards = document.querySelectorAll('.tool-card');
+            const noResultsMessage = document.getElementById('no-results-message');
+
+            searchBar.addEventListener('input', () => {
+                const searchTerm = searchBar.value.toLowerCase().trim();
+                let visibleCount = 0;
+
+                toolCards.forEach(card => {
+                    const title = card.querySelector('h3').textContent.toLowerCase();
+                    const description = card.querySelector('p').textContent.toLowerCase();
+                    const isVisible = title.includes(searchTerm) || description.includes(searchTerm);
+
+                    if (isVisible) {
+                        card.style.display = 'flex';
+                        visibleCount++;
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+
+                if (visibleCount === 0) {
+                    noResultsMessage.style.display = 'block';
+                } else {
+                    noResultsMessage.style.display = 'none';
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>
