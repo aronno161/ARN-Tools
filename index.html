@@ -450,16 +450,6 @@
 <body>
     <div class="container">
         <header>
-            <script type="text/javascript">
-    atOptions = {
-        'key': '52112a230c9459032f9d15ce20dbe171',
-        'format': 'iframe',
-        'height': 50,
-        'width': 320,
-        'params': {}
-    };
-</script>
-<script type="text/javascript" src="//www.highperformanceformat.com/52112a230c9459032f9d15ce20dbe171/invoke.js"></script>
             <div class="logo">🚀 ARN Tools</div>
             <div class="tagline">Your Ultimate AI-Powered Content Creation Toolkit</div>
         </header>
@@ -498,16 +488,7 @@
                 <p>Get fresh, creative ideas for your content, campaigns, and projects.</p>
                 <a href="#" class="launch-tool-link">Launch Tool &rarr;</a>
             </div>
-<script type="text/javascript">
-	atOptions = {
-		'key' : '52112a230c9459032f9d15ce20dbe171',
-		'format' : 'iframe',
-		'height' : 50,
-		'width' : 320,
-		'params' : {}
-	};
-</script>
-<script type="text/javascript" src="//www.highperformanceformat.com/52112a230c9459032f9d15ce20dbe171/invoke.js"></script>
+
             <div class="tool-card" onclick="openModal('email-writer')">
                 <div class="tool-card-header">
                     <div class="tool-icon"><i class="fa-solid fa-envelope-open-text"></i></div>
@@ -525,16 +506,7 @@
                 <p>Create professional resumes that stand out to employers.</p>
                 <a href="#" class="launch-tool-link">Launch Tool &rarr;</a>
             </div>
-<script type="text/javascript">
-	atOptions = {
-		'key' : '52112a230c9459032f9d15ce20dbe171',
-		'format' : 'iframe',
-		'height' : 50,
-		'width' : 320,
-		'params' : {}
-	};
-</script>
-<script type="text/javascript" src="//www.highperformanceformat.com/52112a230c9459032f9d15ce20dbe171/invoke.js"></script>
+
             <div class="tool-card" onclick="openModal('video-ideas')">
                 <div class="tool-card-header">
                     <div class="tool-icon"><i class="fa-solid fa-film"></i></div>
@@ -580,16 +552,7 @@
                 <p>Write original song lyrics for any genre or mood.</p>
                 <a href="#" class="launch-tool-link">Launch Tool &rarr;</a>
             </div>
-<script type="text/javascript">
-	atOptions = {
-		'key' : '52112a230c9459032f9d15ce20dbe171',
-		'format' : 'iframe',
-		'height' : 50,
-		'width' : 320,
-		'params' : {}
-	};
-</script>
-<script type="text/javascript" src="//www.highperformanceformat.com/52112a230c9459032f9d15ce20dbe171/invoke.js"></script>
+
             <div class="tool-card" onclick="openModal('tone-changer')">
                 <div class="tool-card-header">
                     <div class="tool-icon"><i class="fa-solid fa-exchange-alt"></i></div>
@@ -608,12 +571,39 @@
                 <a href="#" class="launch-tool-link">Launch Tool &rarr;</a>
             </div>
 
-            <div class="tool-card" onclick="openModal('thumbnail-prompt')">
+            <div class="tool-card" onclick="openModal('thumbnail-generator')">
                 <div class="tool-card-header">
                     <div class="tool-icon"><i class="fa-solid fa-image"></i></div>
-                    <h3>YouTube Thumbnail Prompt Generator</h3>
+                    <h3>Thumbnail Prompt Generator</h3>
                 </div>
-                <p>Generate detailed AI prompts for creating eye-catching YouTube thumbnails.</p>
+                <p>Generate detailed prompts for AI tools to create stunning YouTube thumbnails.</p>
+                <a href="#" class="launch-tool-link">Launch Tool &rarr;</a>
+            </div>
+
+            <div class="tool-card" onclick="openModal('youtube-description')">
+                <div class="tool-card-header">
+                    <div class="tool-icon"><i class="fa-solid fa-align-left"></i></div>
+                    <h3>YouTube Description Generator</h3>
+                </div>
+                <p>Create SEO-optimized YouTube video descriptions that boost visibility.</p>
+                <a href="#" class="launch-tool-link">Launch Tool &rarr;</a>
+            </div>
+
+            <div class="tool-card" onclick="openModal('youtube-titles')">
+                <div class="tool-card-header">
+                    <div class="tool-icon"><i class="fa-solid fa-heading"></i></div>
+                    <h3>YouTube Title Generator</h3>
+                </div>
+                <p>Generate catchy, SEO-friendly titles that increase click-through rates.</p>
+                <a href="#" class="launch-tool-link">Launch Tool &rarr;</a>
+            </div>
+
+            <div class="tool-card" onclick="openModal('youtube-tags')">
+                <div class="tool-card-header">
+                    <div class="tool-icon"><i class="fa-solid fa-tags"></i></div>
+                    <h3>YouTube Tags Generator</h3>
+                </div>
+                <p>Generate relevant, SEO-optimized tags to improve video discoverability.</p>
                 <a href="#" class="launch-tool-link">Launch Tool &rarr;</a>
             </div>
             <script type="text/javascript">
@@ -1420,102 +1410,85 @@
         </div>
     </div>
 
-    <div id="thumbnail-prompt" class="modal">
+    <div id="thumbnail-generator" class="modal">
         <div class="modal-content">
-            <span class="close-btn" onclick="closeModal('thumbnail-prompt')">&times;</span>
-            <h2><i class="fa-solid fa-image"></i> YouTube Thumbnail Prompt Generator</h2>
+            <span class="close-btn" onclick="closeModal('thumbnail-generator')">&times;</span>
+            <h2><i class="fa-solid fa-image"></i> Thumbnail Prompt Generator</h2>
             
             <form id="thumbnail-form">
                 <div class="form-group">
-                    <label for="video-title-thumb">Video Title</label>
-                    <input type="text" id="video-title-thumb" placeholder="Enter your video title..." required>
-                </div>
-                
-                <div class="form-group">
-                    <label for="video-category">Video Category</label>
-                    <select id="video-category" required>
-                        <option value="">Select category</option>
-                        <option value="gaming">Gaming</option>
-                        <option value="tech">Tech/Reviews</option>
-                        <option value="lifestyle">Lifestyle/Vlog</option>
-                        <option value="educational">Educational/Tutorial</option>
-                        <option value="cooking">Cooking/Food</option>
-                        <option value="fitness">Fitness/Health</option>
-                        <option value="music">Music</option>
-                        <option value="comedy">Comedy/Entertainment</option>
-                        <option value="travel">Travel</option>
-                        <option value="business">Business/Finance</option>
-                        <option value="science">Science</option>
-                        <option value="art">Art/Creative</option>
-                    </select>
+                    <label for="video-title">Video Title/Topic</label>
+                    <input type="text" id="video-title" placeholder="Enter your video title or main topic..." required>
                 </div>
                 
                 <div class="form-group">
                     <label for="thumbnail-style">Thumbnail Style</label>
                     <select id="thumbnail-style" required>
                         <option value="">Select style</option>
-                        <option value="minimalist">Minimalist/Clean</option>
-                        <option value="bold">Bold/Eye-catching</option>
-                        <option value="professional">Professional</option>
-                        <option value="fun">Fun/Playful</option>
-                        <option value="dramatic">Dramatic/Cinematic</option>
-                        <option value="colorful">Bright/Colorful</option>
+                        <option value="eye-catching">Eye-catching/Clickbait</option>
+                        <option value="professional">Professional/Clean</option>
+                        <option value="gaming">Gaming/Action</option>
+                        <option value="educational">Educational/Tutorial</option>
+                        <option value="vlog">Vlog/Personal</option>
+                        <option value="tech">Tech/Review</option>
+                        <option value="dramatic">Dramatic/Emotional</option>
+                        <option value="minimalist">Minimalist</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="color-scheme">Color Scheme</label>
+                    <select id="color-scheme">
+                        <option value="vibrant">Vibrant/Bright Colors</option>
                         <option value="dark">Dark/Moody</option>
-                        <option value="retro">Retro/Vintage</option>
+                        <option value="neon">Neon/Electric</option>
+                        <option value="pastel">Pastel/Soft</option>
+                        <option value="monochrome">Monochrome/Black & White</option>
+                        <option value="brand">Brand Colors</option>
+                        <option value="gradient">Gradient/Colorful</option>
                     </select>
                 </div>
                 
                 <div class="form-group">
                     <label for="main-subject">Main Subject/Focus</label>
-                    <input type="text" id="main-subject" placeholder="e.g., person, product, object, concept..." required>
+                    <input type="text" id="main-subject" placeholder="e.g., Person, product, text overlay, logo...">
                 </div>
                 
                 <div class="form-group">
-                    <label for="color-scheme">Preferred Color Scheme</label>
-                    <select id="color-scheme">
-                        <option value="any">Any Colors</option>
-                        <option value="red-yellow">Red & Yellow (High Energy)</option>
-                        <option value="blue-white">Blue & White (Clean/Tech)</option>
-                        <option value="orange-black">Orange & Black (Bold)</option>
-                        <option value="green-white">Green & White (Fresh/Natural)</option>
-                        <option value="purple-pink">Purple & Pink (Creative)</option>
-                        <option value="monochrome">Black & White</option>
-                        <option value="neon">Neon/Bright Colors</option>
-                        <option value="pastel">Pastel Colors</option>
+                    <label for="facial-expression">Facial Expression (if person)</label>
+                    <select id="facial-expression">
+                        <option value="">Not applicable</option>
+                        <option value="excited">Excited/Enthusiastic</option>
+                        <option value="shocked">Shocked/Surprised</option>
+                        <option value="serious">Serious/Focused</option>
+                        <option value="happy">Happy/Smiling</option>
+                        <option value="angry">Angry/Intense</option>
+                        <option value="confused">Confused/Questioning</option>
+                        <option value="determined">Determined/Confident</option>
                     </select>
                 </div>
                 
                 <div class="form-group">
-                    <label for="emotion-expression">Emotion/Expression</label>
-                    <select id="emotion-expression">
-                        <option value="excited">Excited/Surprised</option>
-                        <option value="confident">Confident/Determined</option>
-                        <option value="happy">Happy/Smiling</option>
-                        <option value="serious">Serious/Focused</option>
-                        <option value="shocked">Shocked/Amazed</option>
-                        <option value="curious">Curious/Thinking</option>
-                        <option value="cool">Cool/Relaxed</option>
-                        <option value="mysterious">Mysterious</option>
+                    <label for="background-type">Background Style</label>
+                    <select id="background-type">
+                        <option value="blur">Blurred/Bokeh</option>
+                        <option value="solid">Solid Color</option>
+                        <option value="gradient">Gradient</option>
+                        <option value="pattern">Pattern/Texture</option>
+                        <option value="scene">Relevant Scene/Location</option>
+                        <option value="abstract">Abstract/Geometric</option>
+                        <option value="studio">Studio Setup</option>
                     </select>
                 </div>
                 
                 <div class="form-group">
                     <label for="text-overlay">Text Overlay</label>
-                    <select id="text-overlay">
-                        <option value="yes">Yes, include text</option>
-                        <option value="no">No text overlay</option>
-                        <option value="minimal">Minimal text only</option>
-                    </select>
+                    <input type="text" id="text-overlay" placeholder="Any specific text to include on thumbnail?">
                 </div>
                 
                 <div class="form-group">
-                    <label for="background-setting">Background/Setting</label>
-                    <input type="text" id="background-setting" placeholder="e.g., studio, outdoor, abstract, gradient...">
-                </div>
-                
-                <div class="form-group">
-                    <label for="special-effects">Special Effects (Optional)</label>
-                    <input type="text" id="special-effects" placeholder="e.g., glow, particles, lightning, fire...">
+                    <label for="additional-elements">Additional Elements</label>
+                    <textarea id="additional-elements" placeholder="Any specific objects, effects, or elements to include? (arrows, circles, emojis, etc.)"></textarea>
                 </div>
                 
                 <button type="submit" class="generate-btn">Generate Thumbnail Prompt</button>
@@ -1545,9 +1518,308 @@
                     </div>
                 </div>
                 <div class="result-text" id="thumbnail-text"></div>
-                <div style="margin-top: 20px; padding: 15px; background: rgba(255,255,255,0.05); border-radius: 10px; font-size: 0.9rem; color: rgba(255,255,255,0.7);">
-                    <strong>💡 Tip:</strong> Use this prompt with AI image generators like DALL-E, Midjourney, Stable Diffusion, or Leonardo AI to create your thumbnail!
+            </div>
+        </div>
+    </div>
+
+    <div id="youtube-description" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal('youtube-description')">&times;</span>
+            <h2><i class="fa-solid fa-align-left"></i> YouTube Description Generator</h2>
+            
+            <form id="youtube-description-form">
+                <div class="form-group">
+                    <label for="desc-video-title">Video Title</label>
+                    <input type="text" id="desc-video-title" placeholder="Enter your video title..." required>
                 </div>
+                
+                <div class="form-group">
+                    <label for="desc-video-topic">Video Topic/Content</label>
+                    <textarea id="desc-video-topic" placeholder="Describe what your video is about..." required></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label for="desc-target-keywords">Target Keywords</label>
+                    <input type="text" id="desc-target-keywords" placeholder="Enter keywords separated by commas (for SEO)...">
+                </div>
+                
+                <div class="form-group">
+                    <label for="desc-channel-type">Channel Type</label>
+                    <select id="desc-channel-type">
+                        <option value="educational">Educational</option>
+                        <option value="entertainment">Entertainment</option>
+                        <option value="gaming">Gaming</option>
+                        <option value="tech">Tech/Reviews</option>
+                        <option value="lifestyle">Lifestyle/Vlog</option>
+                        <option value="business">Business/Finance</option>
+                        <option value="health">Health/Fitness</option>
+                        <option value="cooking">Cooking/Food</option>
+                        <option value="travel">Travel</option>
+                        <option value="music">Music</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="desc-call-to-action">Call to Action</label>
+                    <select id="desc-call-to-action">
+                        <option value="subscribe">Subscribe & Like</option>
+                        <option value="comment">Comment & Engage</option>
+                        <option value="share">Share & Subscribe</option>
+                        <option value="follow">Follow Social Media</option>
+                        <option value="website">Visit Website</option>
+                        <option value="custom">Custom CTA</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="desc-social-links">Social Media Links (optional)</label>
+                    <textarea id="desc-social-links" placeholder="Instagram: @username&#10;Twitter: @username&#10;Website: www.example.com"></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label for="desc-timestamps">Include Timestamps?</label>
+                    <select id="desc-timestamps">
+                        <option value="no">No timestamps</option>
+                        <option value="yes">Yes, add timestamp placeholders</option>
+                    </select>
+                </div>
+                
+                <button type="submit" class="generate-btn">Generate Description</button>
+            </form>
+            
+            <div class="loading" id="youtube-description-loading">
+                <div class="loader">
+                    <div class="dot1"></div>
+                    <div class="dot2"></div>
+                    <div class="dot3"></div>
+                </div>
+                <p>Creating your description...</p>
+            </div>
+            
+            <div class="error-message" id="youtube-description-error"></div>
+            
+            <div class="result-container" id="youtube-description-result">
+                <div class="result-header">
+                    <h4>Your YouTube Description</h4>
+                    <div class="result-actions">
+                        <button class="action-btn copy-btn" onclick="copyToClipboard('youtube-description-text', this)">
+                            <i class="fa-solid fa-copy"></i> Copy
+                        </button>
+                        <button class="action-btn" onclick="downloadText('youtube-description-text', 'youtube-description.txt')">
+                            <i class="fa-solid fa-download"></i> Download
+                        </button>
+                    </div>
+                </div>
+                <div class="result-text" id="youtube-description-text"></div>
+            </div>
+        </div>
+    </div>
+
+    <div id="youtube-titles" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal('youtube-titles')">&times;</span>
+            <h2><i class="fa-solid fa-heading"></i> YouTube Title Generator</h2>
+            
+            <form id="youtube-titles-form">
+                <div class="form-group">
+                    <label for="title-video-topic">Video Topic</label>
+                    <input type="text" id="title-video-topic" placeholder="What is your video about?" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="title-style">Title Style</label>
+                    <select id="title-style" required>
+                        <option value="">Select style</option>
+                        <option value="clickbait">Clickbait/Eye-catching</option>
+                        <option value="informative">Informative/Educational</option>
+                        <option value="listicle">List/Numbered</option>
+                        <option value="question">Question-based</option>
+                        <option value="how-to">How-to/Tutorial</option>
+                        <option value="review">Review/Comparison</option>
+                        <option value="emotional">Emotional/Personal</option>
+                        <option value="trending">Trending/Viral</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="title-keywords">Target Keywords</label>
+                    <input type="text" id="title-keywords" placeholder="Keywords you want to rank for (comma-separated)">
+                </div>
+                
+                <div class="form-group">
+                    <label for="title-audience">Target Audience</label>
+                    <input type="text" id="title-audience" placeholder="Who is your target audience?">
+                </div>
+                
+                <div class="form-group">
+                    <label for="title-emotion">Emotional Trigger</label>
+                    <select id="title-emotion">
+                        <option value="curiosity">Curiosity</option>
+                        <option value="urgency">Urgency</option>
+                        <option value="excitement">Excitement</option>
+                        <option value="fear">Fear/Warning</option>
+                        <option value="surprise">Surprise/Shock</option>
+                        <option value="benefit">Benefit/Value</option>
+                        <option value="controversy">Controversy</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="title-length">Title Length Preference</label>
+                    <select id="title-length">
+                        <option value="short">Short (under 50 characters)</option>
+                        <option value="medium">Medium (50-70 characters)</option>
+                        <option value="long">Long (70+ characters)</option>
+                        <option value="mixed">Mixed lengths</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="title-count">Number of Titles</label>
+                    <select id="title-count">
+                        <option value="5">5 titles</option>
+                        <option value="10">10 titles</option>
+                        <option value="15">15 titles</option>
+                        <option value="20">20 titles</option>
+                    </select>
+                </div>
+                
+                <button type="submit" class="generate-btn">Generate Titles</button>
+            </form>
+            
+            <div class="loading" id="youtube-titles-loading">
+                <div class="loader">
+                    <div class="dot1"></div>
+                    <div class="dot2"></div>
+                    <div class="dot3"></div>
+                </div>
+                <p>Creating catchy titles...</p>
+            </div>
+            
+            <div class="error-message" id="youtube-titles-error"></div>
+            
+            <div class="result-container" id="youtube-titles-result">
+                <div class="result-header">
+                    <h4>Your YouTube Titles</h4>
+                    <div class="result-actions">
+                        <button class="action-btn copy-btn" onclick="copyToClipboard('youtube-titles-text', this)">
+                            <i class="fa-solid fa-copy"></i> Copy
+                        </button>
+                        <button class="action-btn" onclick="downloadText('youtube-titles-text', 'youtube-titles.txt')">
+                            <i class="fa-solid fa-download"></i> Download
+                        </button>
+                    </div>
+                </div>
+                <div class="result-text" id="youtube-titles-text"></div>
+            </div>
+        </div>
+    </div>
+
+    <div id="youtube-tags" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal('youtube-tags')">&times;</span>
+            <h2><i class="fa-solid fa-tags"></i> YouTube Tags Generator</h2>
+            
+            <form id="youtube-tags-form">
+                <div class="form-group">
+                    <label for="tags-video-title">Video Title</label>
+                    <input type="text" id="tags-video-title" placeholder="Enter your video title..." required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="tags-video-content">Video Content Description</label>
+                    <textarea id="tags-video-content" placeholder="Describe what your video covers..." required></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label for="tags-niche">Content Niche</label>
+                    <select id="tags-niche" required>
+                        <option value="">Select your niche</option>
+                        <option value="gaming">Gaming</option>
+                        <option value="tech">Technology</option>
+                        <option value="education">Education</option>
+                        <option value="entertainment">Entertainment</option>
+                        <option value="music">Music</option>
+                        <option value="sports">Sports</option>
+                        <option value="cooking">Cooking/Food</option>
+                        <option value="travel">Travel</option>
+                        <option value="fitness">Health/Fitness</option>
+                        <option value="beauty">Beauty/Fashion</option>
+                        <option value="business">Business/Finance</option>
+                        <option value="lifestyle">Lifestyle</option>
+                        <option value="diy">DIY/Crafts</option>
+                        <option value="science">Science</option>
+                        <option value="news">News/Politics</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="tags-target-audience">Target Audience</label>
+                    <input type="text" id="tags-target-audience" placeholder="e.g., teenagers, professionals, beginners...">
+                </div>
+                
+                <div class="form-group">
+                    <label for="tags-main-keywords">Main Keywords</label>
+                    <input type="text" id="tags-main-keywords" placeholder="Enter your primary keywords (comma-separated)">
+                </div>
+                
+                <div class="form-group">
+                    <label for="tags-competitor-analysis">Competitor Keywords (optional)</label>
+                    <input type="text" id="tags-competitor-analysis" placeholder="Keywords you've seen competitors using...">
+                </div>
+                
+                <div class="form-group">
+                    <label for="tags-video-type">Video Type</label>
+                    <select id="tags-video-type">
+                        <option value="tutorial">Tutorial/How-to</option>
+                        <option value="review">Review/Unboxing</option>
+                        <option value="vlog">Vlog/Personal</option>
+                        <option value="documentary">Documentary/Educational</option>
+                        <option value="entertainment">Entertainment/Comedy</option>
+                        <option value="news">News/Analysis</option>
+                        <option value="reaction">Reaction</option>
+                        <option value="interview">Interview</option>
+                        <option value="live">Live Stream</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="tags-count">Number of Tags</label>
+                    <select id="tags-count">
+                        <option value="15">15 tags</option>
+                        <option value="25">25 tags</option>
+                        <option value="35">35 tags</option>
+                        <option value="50">50 tags (maximum)</option>
+                    </select>
+                </div>
+                
+                <button type="submit" class="generate-btn">Generate Tags</button>
+            </form>
+            
+            <div class="loading" id="youtube-tags-loading">
+                <div class="loader">
+                    <div class="dot1"></div>
+                    <div class="dot2"></div>
+                    <div class="dot3"></div>
+                </div>
+                <p>Generating SEO tags...</p>
+            </div>
+            
+            <div class="error-message" id="youtube-tags-error"></div>
+            
+            <div class="result-container" id="youtube-tags-result">
+                <div class="result-header">
+                    <h4>Your YouTube Tags</h4>
+                    <div class="result-actions">
+                        <button class="action-btn copy-btn" onclick="copyToClipboard('youtube-tags-text', this)">
+                            <i class="fa-solid fa-copy"></i> Copy
+                        </button>
+                        <button class="action-btn" onclick="downloadText('youtube-tags-text', 'youtube-tags.txt')">
+                            <i class="fa-solid fa-download"></i> Download
+                        </button>
+                    </div>
+                </div>
+                <div class="result-text" id="youtube-tags-text"></div>
             </div>
         </div>
     </div>
@@ -1927,35 +2199,36 @@
         document.getElementById('thumbnail-form').addEventListener('submit', async (e) => {
             e.preventDefault();
             
-            const videoTitle = document.getElementById('video-title-thumb').value;
-            const category = document.getElementById('video-category').value;
-            const style = document.getElementById('thumbnail-style').value;
-            const subject = document.getElementById('main-subject').value;
+            const videoTitle = document.getElementById('video-title').value;
+            const thumbnailStyle = document.getElementById('thumbnail-style').value;
             const colorScheme = document.getElementById('color-scheme').value;
-            const emotion = document.getElementById('emotion-expression').value;
+            const mainSubject = document.getElementById('main-subject').value;
+            const facialExpression = document.getElementById('facial-expression').value;
+            const backgroundType = document.getElementById('background-type').value;
             const textOverlay = document.getElementById('text-overlay').value;
-            const background = document.getElementById('background-setting').value;
-            const effects = document.getElementById('special-effects').value;
+            const additionalElements = document.getElementById('additional-elements').value;
             
             showLoading('thumbnail-loading');
             hideError('thumbnail-error');
             
-            const prompt = `Create a detailed AI image prompt for a ${style} YouTube thumbnail for a ${category} video titled "${videoTitle}". 
+            const prompt = `Create a detailed AI image prompt for generating a YouTube thumbnail for the video titled "${videoTitle}". 
 
-Main subject: ${subject} with ${emotion} expression
-${colorScheme !== 'any' ? `Color scheme: ${colorScheme}` : ''}
-${background ? `Background: ${background}` : ''}
-${effects ? `Special effects: ${effects}` : ''}
-${textOverlay === 'yes' ? 'Include bold, readable text overlay' : textOverlay === 'minimal' ? 'Include minimal text' : 'No text overlay'}
+Style: ${thumbnailStyle}
+Color scheme: ${colorScheme}
+Background: ${backgroundType}
+${mainSubject ? 'Main subject: ' + mainSubject : ''}
+${facialExpression ? 'Facial expression: ' + facialExpression : ''}
+${textOverlay ? 'Text overlay: "' + textOverlay + '"' : ''}
+${additionalElements ? 'Additional elements: ' + additionalElements : ''}
 
 Generate a comprehensive prompt that includes:
-1. Composition and layout details
-2. Lighting and visual effects
-3. Style specifications
-4. Technical requirements (16:9 aspect ratio, high resolution)
-5. Specific instructions for maximum click-through appeal
+1. Detailed visual description
+2. Technical specifications (high quality, sharp, professional)
+3. Composition and layout suggestions
+4. Lighting and effects
+5. Style keywords for AI image generators
 
-Format as a ready-to-use AI image generation prompt.`;
+Make the prompt optimized for tools like DALL-E, Midjourney, or Stable Diffusion. The thumbnail should be eye-catching, high-quality, and perfect for YouTube's 16:9 aspect ratio.`;
             
             try {
                 const result = await callGeminiAPI(prompt);
@@ -1964,6 +2237,153 @@ Format as a ready-to-use AI image generation prompt.`;
                 showError('thumbnail-error', 'Failed to generate thumbnail prompt. Please try again.');
             } finally {
                 hideLoading('thumbnail-loading');
+            }
+        });
+
+        // YouTube Description Generator
+        document.getElementById('youtube-description-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const videoTitle = document.getElementById('desc-video-title').value;
+            const videoTopic = document.getElementById('desc-video-topic').value;
+            const keywords = document.getElementById('desc-target-keywords').value;
+            const channelType = document.getElementById('desc-channel-type').value;
+            const callToAction = document.getElementById('desc-call-to-action').value;
+            const socialLinks = document.getElementById('desc-social-links').value;
+            const timestamps = document.getElementById('desc-timestamps').value;
+            
+            showLoading('youtube-description-loading');
+            hideError('youtube-description-error');
+            
+            const prompt = `Create an SEO-optimized YouTube video description for:
+
+Video Title: "${videoTitle}"
+Content: ${videoTopic}
+Channel Type: ${channelType}
+Target Keywords: ${keywords}
+Call to Action: ${callToAction}
+${socialLinks ? 'Social Links: ' + socialLinks : ''}
+${timestamps === 'yes' ? 'Include timestamp placeholders' : ''}
+
+The description should:
+1. Hook viewers in the first 2 lines
+2. Be SEO-friendly with natural keyword placement
+3. Include relevant hashtags
+4. Have a clear call-to-action
+5. Be engaging and informative
+6. Follow YouTube best practices
+7. Be around 200-250 words
+${timestamps === 'yes' ? '8. Include timestamp sections' : ''}
+
+Format it ready to paste into YouTube.`;
+            
+            try {
+                const result = await callGeminiAPI(prompt);
+                showResult('youtube-description-result', result);
+            } catch (error) {
+                showError('youtube-description-error', 'Failed to generate description. Please try again.');
+            } finally {
+                hideLoading('youtube-description-loading');
+            }
+        });
+
+        // YouTube Title Generator
+        document.getElementById('youtube-titles-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const videoTopic = document.getElementById('title-video-topic').value;
+            const titleStyle = document.getElementById('title-style').value;
+            const keywords = document.getElementById('title-keywords').value;
+            const audience = document.getElementById('title-audience').value;
+            const emotion = document.getElementById('title-emotion').value;
+            const titleLength = document.getElementById('title-length').value;
+            const titleCount = document.getElementById('title-count').value;
+            
+            showLoading('youtube-titles-loading');
+            hideError('youtube-titles-error');
+            
+            const prompt = `Generate ${titleCount} YouTube video titles about: "${videoTopic}"
+
+Requirements:
+- Style: ${titleStyle}
+- Target audience: ${audience}
+- Emotional trigger: ${emotion}
+- Length preference: ${titleLength}
+${keywords ? '- Include keywords: ' + keywords : ''}
+
+Each title should:
+1. Be SEO-friendly and searchable
+2. Trigger ${emotion} in viewers
+3. Be optimized for high click-through rates
+4. Include power words
+5. Be unique and engaging
+6. Follow ${titleStyle} style guidelines
+7. Be appropriate for ${audience}
+
+Format: Number each title and include character count in parentheses.
+Focus on titles that would perform well in YouTube search and suggested videos.`;
+            
+            try {
+                const result = await callGeminiAPI(prompt);
+                showResult('youtube-titles-result', result);
+            } catch (error) {
+                showError('youtube-titles-error', 'Failed to generate titles. Please try again.');
+            } finally {
+                hideLoading('youtube-titles-loading');
+            }
+        });
+
+        // YouTube Tags Generator
+        document.getElementById('youtube-tags-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const videoTitle = document.getElementById('tags-video-title').value;
+            const videoContent = document.getElementById('tags-video-content').value;
+            const niche = document.getElementById('tags-niche').value;
+            const targetAudience = document.getElementById('tags-target-audience').value;
+            const mainKeywords = document.getElementById('tags-main-keywords').value;
+            const competitorKeywords = document.getElementById('tags-competitor-analysis').value;
+            const videoType = document.getElementById('tags-video-type').value;
+            const tagsCount = document.getElementById('tags-count').value;
+            
+            showLoading('youtube-tags-loading');
+            hideError('youtube-tags-error');
+            
+            const prompt = `Generate ${tagsCount} SEO-optimized YouTube tags for:
+
+Video Title: "${videoTitle}"
+Content: ${videoContent}
+Niche: ${niche}
+Video Type: ${videoType}
+Target Audience: ${targetAudience}
+Main Keywords: ${mainKeywords}
+${competitorKeywords ? 'Competitor Keywords: ' + competitorKeywords : ''}
+
+Create a mix of:
+1. Broad tags (high search volume)
+2. Specific tags (low competition)
+3. Long-tail keywords
+4. Niche-specific terms
+5. Related topics and variations
+6. Trending keywords in ${niche}
+
+Tags should be:
+- Relevant to the content
+- Searchable on YouTube
+- Mix of short and long phrases
+- Include variations and synonyms
+- Help with discoverability
+- Appropriate for ${targetAudience}
+
+Format: Present as comma-separated list, ready to copy-paste into YouTube. Order by importance (most important first).`;
+            
+            try {
+                const result = await callGeminiAPI(prompt);
+                showResult('youtube-tags-result', result);
+            } catch (error) {
+                showError('youtube-tags-error', 'Failed to generate tags. Please try again.');
+            } finally {
+                hideLoading('youtube-tags-loading');
             }
         });
 
@@ -1998,6 +2418,6 @@ Format as a ready-to-use AI image generation prompt.`;
             });
         });
     </script>
-
+<script type='text/javascript' src='//pl27359287.profitableratecpm.com/f0/63/b9/f063b978d0d02e48a7a0254583614de2.js'></script>
 </body>
 </html>
